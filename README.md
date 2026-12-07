@@ -22,9 +22,9 @@ go run ./cmd/spoilarr      # http://localhost:8484, data in ./data
 ```
 
 For the homelab I run the published image via `compose.yml`, which pulls
-`ghcr.io/nckslvrmn/spoilarr` and keeps the DB + image backups on the `spoilarr_data`
-volume. Cutting a GitHub release builds and pushes the image, then the self-hosted
-runner redeploys the compose stack (there's also a manual "Deploy To Home" workflow).
+`ghcr.io/nckslvrmn/spoilarr` and keeps the DB + image backups in a bind-mounted
+`/data`. Cutting a GitHub release builds and pushes the image, and Komodo redeploys
+the compose stack when `latest` changes.
 
 ## Config
 
